@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-054632-1B33-LauOneTenthSynchronousDoilyClassicalValue",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In Lau’s $p$-synchronous doily game, the questions are the fifteen equations $E_0,\\ldots,E_{14}$ in Boolean variables $V_0,\\ldots,V_{14}$. The triples below list the variable indices in each equation. The sum of the three bits modulo $2$ must be $0$ on $E_0,\\ldots,E_{11}$ and $1$ on $E_{12},E_{13},E_{14}$.\n\n$$\n\\begin{array}{lll}\nE_0:(0,3,6)& E_1:(1,3,7)& E_2:(2,3,8)\\\\\nE_3:(0,4,9)& E_4:(1,4,10)& E_5:(2,4,11)\\\\\nE_6:(0,5,12)& E_7:(1,5,13)& E_8:(2,5,14)\\\\\nE_9:(6,11,13)& E_{10}:(10,12,8)& E_{11}:(14,7,9)\\\\\nE_{12}:(6,10,14)& E_{13}:(11,12,7)& E_{14}:(13,8,9)\n\\end{array}\n$$\n\nWith probability $1-p$ the referee samples uniformly from the $90$ ordered pairs of equations sharing exactly one variable. With probability $p$ the referee samples uniformly from the $15$ diagonal pairs $(E_i,E_i)$. Alice and Bob each receive their own equation and return a three-bit assignment to its variables. They win if both assignments satisfy their equations and agree on every shared variable. On a diagonal pair this requires identical triples.\n\nThe classical value is the maximum winning probability over all pairs of deterministic local answer functions $A,B\\colon\\{0,\\ldots,14\\}\\to\\{0,1\\}^3$. Is this value exactly $22/25$ when $p=1/10$?",
+          "title": "Classical value of Lau’s one-tenth synchronous doily game",
+          "value": "The exact value gives an entangled–classical gap of $3/25$ for the perfect strategy using two Bell states, improving on $4/35$ at $p=1/7$."
+        },
+        "zh": {
+          "statement": "在 Lau 的 $p$ 同步 doily 博弈中，提问是布尔变量 $V_0,\\ldots,V_{14}$ 上的十五个方程 $E_0,\\ldots,E_{14}$。下列三元组给出各方程中的变量下标。三个比特之和模 $2$ 在 $E_0,\\ldots,E_{11}$ 中须等于 $0$，在 $E_{12},E_{13},E_{14}$ 中须等于 $1$。\n\n$$\n\\begin{array}{lll}\nE_0:(0,3,6)& E_1:(1,3,7)& E_2:(2,3,8)\\\\\nE_3:(0,4,9)& E_4:(1,4,10)& E_5:(2,4,11)\\\\\nE_6:(0,5,12)& E_7:(1,5,13)& E_8:(2,5,14)\\\\\nE_9:(6,11,13)& E_{10}:(10,12,8)& E_{11}:(14,7,9)\\\\\nE_{12}:(6,10,14)& E_{13}:(11,12,7)& E_{14}:(13,8,9)\n\\end{array}\n$$\n\n裁判以概率 $1-p$ 从恰好共享一个变量的 $90$ 个有序方程对中均匀抽样，以概率 $p$ 从 $15$ 个对角方程对 $(E_i,E_i)$ 中均匀抽样。Alice 和 Bob 各自收到一个方程，并为其中的变量各提交一个三比特赋值。双方的赋值都满足各自的方程且在每个共享变量上一致时获胜。收到对角方程对时，双方的三比特答案必须完全一致。\n\n经典值是所有确定性局部答复函数对 $A,B\\colon\\{0,\\ldots,14\\}\\to\\{0,1\\}^3$ 能够达到的最大获胜概率。当 $p=1/10$ 时，经典值是否恰好为 $22/25$？",
+          "title": "Lau 的 1/10 同步 doily 博弈的经典值",
+          "value": "这个确切值与使用两对贝尔态的完美策略相结合，给出 $3/25$ 的纠缠值与经典值之差，超过 $p=1/7$ 时的 $4/35$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tony Lau"
+        ],
+        "locator": "arXiv:2603.20748v2, §5, printed and PDF p. 20, the first paragraph of open questions, from “However, it is possible that for p < 1/7” through the candidate value 22/25 for p = 1/10.",
+        "path": "README.md",
+        "prior_credit": "Tony Lau gives 22/25 in §5 as a candidate exact value at p = 1/10, conditional on an improvement of Lemma 4.3. The cited TrureTuring theorem proves the exact classical value unconditionally for the game of Definition 4.1.",
+        "revision": "bb6209aa9305ced2b781fdbd61a09d061f22fd7e",
+        "sha256": "f1f284a5094d6bda628b62241a6b7bd28fc42648faeb0d3e0b6f9df93703f224"
+      },
+      "state": "preparing",
+      "target_digest": "5b60b6f01863f662044a8bba86187818fb53d8f2b3675d30f79121b9c554c6f7"
+    }
+  }
 }
