@@ -24,6 +24,30 @@
           "value": "这个确切值与使用两对贝尔态的完美策略相结合，给出 $3/25$ 的纠缠值与经典值之差，超过 $p=1/7$ 时的 $4/35$。"
         }
       },
+      "review": {
+        "boundary_cases": "On each diagonal question, all three shared bits must agree and both parity tests still apply. Each branch has positive mass at the fixed parameter one tenth.",
+        "correspondence": {
+          "conclusion": "The equality of the maximum winning probability to 22/25 asserts a bound for every pair and its attainment by some pair.",
+          "correspondence": "The frozen table and parity threshold preserve the source equations, the finite filters implement the two uniform branches, and Finset.sup′ implements the finite classical maximum.",
+          "definitions": "Table 3 and Definition 4.1 supply the equations, Boolean answers, parity and agreement predicate, and weighted question law. Section 2 defines classical strategies and value.",
+          "hypotheses": "The parameter is fixed at one tenth inside the interval in Definition 4.1, and the strategy domain contains all independently chosen deterministic local functions.",
+          "reviewer": "site-review-4kfmNmJA_V5Sf-an3SlLEtYpgg-JFvPlBx0cIQJbKOU",
+          "scope": "The target is the one-tenth exact-value instance in the first open-question paragraph of Section 5. The author gives a conditional candidate after Theorem 4.2 at one seventh.",
+          "source_statement": "Section 5, p. 20 of arXiv:2603.20748v2 specifies 22/25 as the candidate exact classical value of the one-tenth synchronous doily game."
+        },
+        "dependencies": "The frozen target uses Mathlib and the definitions in Target.lean. The separate proof candidate imports the fixed TrureTuring module and applies its named result.",
+        "domains": "Each of the two question sets is indexed by Fin 15. Each answer is a function from Fin 3 to Bool, and the mixed probability and value are real.",
+        "evidence": {
+          "audit_sha256": "067004ce920cd0706c14adc256b8d8cc56fb89435ff779006297e2a60f51e5e8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "446c201bcca54c1f7976db7bf7e3d1193e68536ab217f99f4de5cf3ba7002b21"
+        },
+        "nonvacuity": "The 90 ordered intersecting pairs and 15 diagonal pairs give nonzero denominators. The product of the local deterministic strategy spaces is finite and nonempty.",
+        "preparer": "site-publication-bb6209aa9305ced2b781fdbd61a09d061f22fd7e",
+        "reviewer": "site-review-4kfmNmJA_V5Sf-an3SlLEtYpgg-JFvPlBx0cIQJbKOU",
+        "source_sha256": "f1f284a5094d6bda628b62241a6b7bd28fc42648faeb0d3e0b6f9df93703f224",
+        "target_digest": "5b60b6f01863f662044a8bba86187818fb53d8f2b3675d30f79121b9c554c6f7"
+      },
       "source": {
         "authors": [
           "Tony Lau"
@@ -34,7 +58,7 @@
         "revision": "bb6209aa9305ced2b781fdbd61a09d061f22fd7e",
         "sha256": "f1f284a5094d6bda628b62241a6b7bd28fc42648faeb0d3e0b6f9df93703f224"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b60b6f01863f662044a8bba86187818fb53d8f2b3675d30f79121b9c554c6f7"
     }
   }
