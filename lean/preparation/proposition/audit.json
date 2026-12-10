@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The indexed rows include E₀ and E₁₄. E₁₀, E₁₁ and E₁₃ retain the source order of their three labels.",
+      "clause": "table-3",
+      "conclusion": "Reading vars at an equation and a slot returns the corresponding variable in the source table.",
+      "definitions": "The table reproduces all fifteen ordered triples of variable labels from Table 3 of the paper.",
+      "dependencies": "The finite literal table uses Fin 15 for labels and Fin 3 for the row slots.",
+      "hypotheses": "Both players use the same list of labelled equations and the same slot order for their bit answers.",
+      "nonvacuity": "Every row has three distinct labels and the rows together use every one of the fifteen labels.",
+      "quantifiers": "Each question is indexed by exactly one element of Fin 15 and each row has three indexed slots.",
+      "scope_and_credit": "Table 3 of Tony Lau’s v2 supplies the Boolean equations of the underlying doily game.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an equation in Fin 15, the threshold at twelve splits the even and odd rows precisely between E₁₁ and E₁₂.",
+      "clause": "equation-parities",
+      "conclusion": "Rows E₀ through E₁₁ require remainder zero. Rows E₁₂ through E₁₄ require remainder one.",
+      "definitions": "Bool.toNat maps each bit to zero or one. The remainder modulo two tests the right-hand side of the equation.",
+      "dependencies": "The parity predicate uses the sum of three natural-valued bits and the row threshold in LauDoily.odd.",
+      "hypotheses": "Every Boolean triple can be submitted. The parity equation is required for that answer to count toward a win.",
+      "nonvacuity": "Each even equation admits a zero triple and each odd equation admits a triple with one unit bit.",
+      "quantifiers": "The parity constraint is applied at the received equation to the sum over all three answer slots.",
+      "scope_and_credit": "The twelve even and three odd rows are the right-hand sides given in Lau’s Table 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two supports are disjoint. At the source endpoints p equals zero or one, the corresponding inactive branch has zero weight.",
+      "clause": "referee-distribution",
+      "conclusion": "winProb weights the two conditional win frequencies by one minus p and p, with denominators ninety and fifteen.",
+      "definitions": "Equation (13) selects pairs with exactly one common label, and equation (14) selects all pairs with equal equation indices.",
+      "dependencies": "The two supports use the filtered product Finset and the diagonal sum over all equations in LauDoily.winProb.",
+      "hypotheses": "The source definition takes p in the unit interval. The fixed value one tenth gives valid probabilities for both branches.",
+      "nonvacuity": "The table induces ninety ordered intersecting pairs by the one-label test. The fifteen diagonal pairs are indexed by Fin 15.",
+      "quantifiers": "The intersecting branch selects an ordered pair of equations. The diagonal branch selects one equation for both players.",
+      "scope_and_credit": "Lau gives the two distributions in Definition 4.1, Eqs. (13) and (14). Lemma 3.4 gives the intersecting-pair weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Intersecting equations give exactly one shared-variable test. A diagonal question tests all three bits at their matching slots.",
+      "clause": "referee-win-rule",
+      "conclusion": "The predicate accepts precisely when both parities pass and every shared variable receives the same bit from both players.",
+      "definitions": "LauDoily.R conjoins the two local parity tests with equality of the two answers on each shared variable.",
+      "dependencies": "The referee rule refers to the fixed variable table and the parity predicate for each received equation.",
+      "hypotheses": "Each player submits one Boolean triple for the player’s own equation. Each local parity condition is evaluated separately.",
+      "nonvacuity": "Any parity-valid triple paired with itself on its equation passes the diagonal referee check.",
+      "quantifiers": "For every pair of answer slots associated with the same variable label, the Alice bit equals the Bob bit.",
+      "scope_and_credit": "The parity and consistency tests are the payoff rule given by Lau’s Definition 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs with equal functions, unequal functions, or parity-invalid outputs all belong to the strategy space.",
+      "clause": "deterministic-strategies",
+      "conclusion": "A and B are evaluated on their respective question indices to produce exactly the deterministic local strategies of Definition 2.2.",
+      "definitions": "A function of type Fin 15 → Fin 3 → Bool assigns an ordered Boolean triple to every equation.",
+      "dependencies": "The referee evaluates the arguments A and B within LauDoily.winProb using the fixed equation and slot types.",
+      "hypotheses": "Each player observes only that player’s own equation. Answer functions may differ and the full Boolean cube is available.",
+      "nonvacuity": "Constant Boolean answer functions furnish elements of the strategy product. Every local question has eight possible answers.",
+      "quantifiers": "The two function arguments independently range over all maps from fifteen equation labels to Boolean triples.",
+      "scope_and_credit": "Lau’s Definition 2.2 specifies separate local functions and Definition 4.1 supplies their question and answer sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If shared classical randomness is used, the score is an average of deterministic scores and the maximum stays the same.",
+      "clause": "classical-maximum",
+      "conclusion": "The finite supremum represents an attained score and an upper bound on every deterministic pair’s score.",
+      "definitions": "The supremal classical winning probability from Section 2 is a maximum on this finite nonempty space.",
+      "dependencies": "Fintype.ofFinite enumerates the strategy space. Finset.sup′ takes the real-valued scores provided by LauDoily.winProb.",
+      "hypotheses": "The score for each pair uses the same question distribution and referee predicate. The two functions can be chosen independently.",
+      "nonvacuity": "Fin 15 and Fin 3 are finite and Bool is inhabited, so the function-space product is finite and nonempty.",
+      "quantifiers": "The extremum ranges over the entire product of Alice’s and Bob’s finite spaces of deterministic local functions.",
+      "scope_and_credit": "Lau defines the classical value in Section 2, pp. 2–3. The finite product implements the classical deterministic specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proposition fixes one tenth. The value thirty-one thirty-fifths at one seventh belongs to Lau’s Theorem 4.2.",
+      "clause": "one-tenth-value",
+      "conclusion": "The target asks for equality to twenty-two twenty-fifths, covering the upper bound and attainment of that exact score.",
+      "definitions": "LauDoily.classicalValue evaluates the real maximum for the game of Definition 4.1 with the data of Table 3.",
+      "dependencies": "The frozen equality depends on the game and its maximum. The cited TrureTuring declaration provides a proof of that equality.",
+      "hypotheses": "One tenth lies in the paper’s allowed unit interval. The proposed strengthening of Lemma 4.3 is a route discussed in Section 5.",
+      "nonvacuity": "Every deterministic pair is compared at a valid probability mixture, and a winning score is attained on the finite strategy space.",
+      "quantifiers": "The equality is at the single fixed parameter one tenth. Its left-hand side already ranges over every deterministic pair.",
+      "scope_and_credit": "Tony Lau states the conditional candidate in Section 5 of v2. TrureTuring proves the exact one-tenth value unconditionally.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "446c201bcca54c1f7976db7bf7e3d1193e68536ab217f99f4de5cf3ba7002b21",
+  "repository": "lean4human/L4H-20261210-054632-1B33-LauOneTenthSynchronousDoilyClassicalValue",
+  "reviewer_operation": "site-review-4kfmNmJA_V5Sf-an3SlLEtYpgg-JFvPlBx0cIQJbKOU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition 2.2 and the classical-value definition, Table 3, Lemma 3.4 and Definition 4.1 supply every part of the finite game used by the first open-question paragraph of Section 5. The clauses account for all row indices and parities, both ordered sampling branches, the two parity checks and shared-bit rule, the full product of deterministic response functions, its finite maximum and the equality at one tenth. The paragraph describes a possible improvement to Lemma 4.3 as motivation for its candidate. Its exact value is the instance registered here.",
+  "source_digest": "f1f284a5094d6bda628b62241a6b7bd28fc42648faeb0d3e0b6f9df93703f224",
+  "target_id": "proposition"
+}

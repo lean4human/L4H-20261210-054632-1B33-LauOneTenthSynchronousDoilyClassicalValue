@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\n\\begin{array}{lll}\nE_0:(0,3,6)& E_1:(1,3,7)& E_2:(2,3,8)\\\\\nE_3:(0,4,9)& E_4:(1,4,10)& E_5:(2,4,11)\\\\\nE_6:(0,5,12)& E_7:(1,5,13)& E_8:(2,5,14)\\\\\nE_9:(6,11,13)& E_{10}:(10,12,8)& E_{11}:(14,7,9)\\\\\nE_{12}:(6,10,14)& E_{13}:(11,12,7)& E_{14}:(13,8,9)\n\\end{array}\n$$",
+      "id": "table-3",
+      "lean_fragment": "def LauDoily.vars : (Fin 15) → Fin 3 → Fin 15 := ![\n  ![0,3,6], ![1,3,7], ![2,3,8], ![0,4,9], ![1,4,10],\n  ![2,4,11], ![0,5,12], ![1,5,13], ![2,5,14], ![6,11,13],\n  ![10,12,8], ![14,7,9], ![6,10,14], ![11,12,7], ![13,8,9]]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Lau’s $p$-synchronous doily game, the questions are the fifteen equations $E_0,\\ldots,E_{14}$ in Boolean variables $V_0,\\ldots,V_{14}$. The triples below list the variable indices in each equation. The sum of the three bits modulo $2$ must be $0$ on $E_0,\\ldots,E_{11}$ and $1$ on $E_{12},E_{13},E_{14}$.",
+      "id": "equation-parities",
+      "lean_fragment": "def LauDoily.odd (e : (Fin 15)) : Bool := decide (12 ≤ e.val)\n\ndef LauDoily.sat (e : (Fin 15)) (a : (Fin 3 → Bool)) : Prop := (∑ i, (a i).toNat) % 2 = (LauDoily.odd e).toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With probability $1-p$ the referee samples uniformly from the $90$ ordered pairs of equations sharing exactly one variable. With probability $p$ the referee samples uniformly from the $15$ diagonal pairs $(E_i,E_i)$. Alice and Bob each receive their own equation and return a three-bit assignment to its variables. They win if both assignments satisfy their equations and agree on every shared variable. On a diagonal pair this requires identical triples.",
+      "id": "referee-distribution",
+      "lean_fragment": "def LauDoily.meet (e f : (Fin 15)) : Prop := e ≠ f ∧\n  ((univ.image (LauDoily.vars e)) ∩ (univ.image (LauDoily.vars f))).card = 1\n\nprivate instance LauDoily.decidableMeet (e f : (Fin 15)) : Decidable (LauDoily.meet e f) := inferInstanceAs (Decidable (_ ∧ _))\n\ndef LauDoily.R (e f : (Fin 15)) (a b : (Fin 3 → Bool)) : Prop :=\n  LauDoily.sat e a ∧ LauDoily.sat f b ∧ ∀ i j, LauDoily.vars e i = LauDoily.vars f j → a i = b j\n\nprivate instance LauDoily.decidableR (e f : (Fin 15)) (a b : (Fin 3 → Bool)) : Decidable (LauDoily.R e f a b) :=\n  inferInstanceAs (Decidable (_ ∧ _ ∧ _))\n\nprivate def LauDoily.intersecting : Finset ((Fin 15) × (Fin 15)) := univ.filter fun q => LauDoily.meet q.1 q.2\n\n-- The two terms average wins over ordered intersecting pairs and diagonal pairs.\nnoncomputable def LauDoily.winProb (p : ℝ) (A B : (Fin 15 → Fin 3 → Bool)) : ℝ :=\n  (1-p) * (((LauDoily.intersecting.filter fun q => LauDoily.R q.1 q.2 (A q.1) (B q.2)).card : ℝ) /\n    LauDoily.intersecting.card) + p * (((univ.filter fun e => LauDoily.R e e (A e) (B e)).card : ℝ) / 15)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With probability $1-p$ the referee samples uniformly from the $90$ ordered pairs of equations sharing exactly one variable. With probability $p$ the referee samples uniformly from the $15$ diagonal pairs $(E_i,E_i)$. Alice and Bob each receive their own equation and return a three-bit assignment to its variables. They win if both assignments satisfy their equations and agree on every shared variable. On a diagonal pair this requires identical triples.",
+      "id": "referee-win-rule",
+      "lean_fragment": "def LauDoily.R (e f : (Fin 15)) (a b : (Fin 3 → Bool)) : Prop :=\n  LauDoily.sat e a ∧ LauDoily.sat f b ∧ ∀ i j, LauDoily.vars e i = LauDoily.vars f j → a i = b j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two local answer functions may differ. Every Boolean triple is an allowed answer. A triple that violates the parity of the received equation causes a loss on that question pair.",
+      "id": "deterministic-strategies",
+      "lean_fragment": "noncomputable def LauDoily.winProb (p : ℝ) (A B : (Fin 15 → Fin 3 → Bool)) : ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The classical value is the maximum winning probability over all pairs of deterministic local answer functions $A,B\\colon\\{0,\\ldots,14\\}\\to\\{0,1\\}^3$. Is this value exactly $22/25$ when $p=1/10$?",
+      "id": "classical-maximum",
+      "lean_fragment": "noncomputable def LauDoily.classicalValue (p : ℝ) : ℝ :=\n  letI := Fintype.ofFinite ((Fin 15 → Fin 3 → Bool) × (Fin 15 → Fin 3 → Bool))\n  (univ : Finset ((Fin 15 → Fin 3 → Bool) × (Fin 15 → Fin 3 → Bool))).sup' univ_nonempty (fun S => LauDoily.winProb p S.1 S.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The classical value is the maximum winning probability over all pairs of deterministic local answer functions $A,B\\colon\\{0,\\ldots,14\\}\\to\\{0,1\\}^3$. Is this value exactly $22/25$ when $p=1/10$?",
+      "id": "one-tenth-value",
+      "lean_fragment": "def wishpool_target_prop : Prop := LauDoily.classicalValue (1/10) = 22/25",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb6209aa9305ced2b781fdbd61a09d061f22fd7e",
+  "reading": {
+    "en": {
+      "contribution": "This target gives the exact classical value at $p=1/10$. It expresses both an upper bound on all deterministic strategy pairs and attainment of $22/25$.",
+      "credit": "Tony Lau introduced the synchronous game and identified the conditional candidate at one tenth. The cited TrureTuring declaration proves the exact value.",
+      "motivation": "Tony Lau adds diagonal questions to the doily game to test whether a smaller classical value can widen the gap for perfect entangled play with two Bell states.",
+      "statement": "In Lau’s $p$-synchronous doily game, the questions are the fifteen equations $E_0,\\ldots,E_{14}$ in Boolean variables $V_0,\\ldots,V_{14}$. The triples below list the variable indices in each equation. The sum of the three bits modulo $2$ must be $0$ on $E_0,\\ldots,E_{11}$ and $1$ on $E_{12},E_{13},E_{14}$.\n\n$$\n\\begin{array}{lll}\nE_0:(0,3,6)& E_1:(1,3,7)& E_2:(2,3,8)\\\\\nE_3:(0,4,9)& E_4:(1,4,10)& E_5:(2,4,11)\\\\\nE_6:(0,5,12)& E_7:(1,5,13)& E_8:(2,5,14)\\\\\nE_9:(6,11,13)& E_{10}:(10,12,8)& E_{11}:(14,7,9)\\\\\nE_{12}:(6,10,14)& E_{13}:(11,12,7)& E_{14}:(13,8,9)\n\\end{array}\n$$\n\nWith probability $1-p$ the referee samples uniformly from the $90$ ordered pairs of equations sharing exactly one variable. With probability $p$ the referee samples uniformly from the $15$ diagonal pairs $(E_i,E_i)$. Alice and Bob each receive their own equation and return a three-bit assignment to its variables. They win if both assignments satisfy their equations and agree on every shared variable. On a diagonal pair this requires identical triples.\n\nThe classical value is the maximum winning probability over all pairs of deterministic local answer functions $A,B\\colon\\{0,\\ldots,14\\}\\to\\{0,1\\}^3$. Is this value exactly $22/25$ when $p=1/10$?",
+      "title": "Classical value of Lau’s one-tenth synchronous doily game"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画 $p=1/10$ 时的确切经典值，要求所有确定性局部策略对的胜率至多为 $22/25$，且该值可达到。",
+      "credit": "同步博弈的定义和十分之一参数下的条件性候选值来自 Tony Lau。所引 TrureTuring 声明给出确切值的证明。",
+      "motivation": "Tony Lau 在 doily 博弈中加入对角提问，研究能否进一步压低经典值，扩大经典策略与使用两对贝尔态的完美纠缠策略之间的差距。",
+      "statement": "在 Lau 的 $p$ 同步 doily 博弈中，提问是布尔变量 $V_0,\\ldots,V_{14}$ 上的十五个方程 $E_0,\\ldots,E_{14}$。下列三元组给出各方程中的变量下标。三个比特之和模 $2$ 在 $E_0,\\ldots,E_{11}$ 中须等于 $0$，在 $E_{12},E_{13},E_{14}$ 中须等于 $1$。\n\n$$\n\\begin{array}{lll}\nE_0:(0,3,6)& E_1:(1,3,7)& E_2:(2,3,8)\\\\\nE_3:(0,4,9)& E_4:(1,4,10)& E_5:(2,4,11)\\\\\nE_6:(0,5,12)& E_7:(1,5,13)& E_8:(2,5,14)\\\\\nE_9:(6,11,13)& E_{10}:(10,12,8)& E_{11}:(14,7,9)\\\\\nE_{12}:(6,10,14)& E_{13}:(11,12,7)& E_{14}:(13,8,9)\n\\end{array}\n$$\n\n裁判以概率 $1-p$ 从恰好共享一个变量的 $90$ 个有序方程对中均匀抽样，以概率 $p$ 从 $15$ 个对角方程对 $(E_i,E_i)$ 中均匀抽样。Alice 和 Bob 各自收到一个方程，并为其中的变量各提交一个三比特赋值。双方的赋值都满足各自的方程且在每个共享变量上一致时获胜。收到对角方程对时，双方的三比特答案必须完全一致。\n\n经典值是所有确定性局部答复函数对 $A,B\\colon\\{0,\\ldots,14\\}\\to\\{0,1\\}^3$ 能够达到的最大获胜概率。当 $p=1/10$ 时，经典值是否恰好为 $22/25$？",
+      "title": "Lau 的 1/10 同步 doily 博弈的经典值"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-054632-1B33-LauOneTenthSynchronousDoilyClassicalValue",
+  "review_scope": {
+    "boundary_cases": "On each diagonal question, all three shared bits must agree and both parity tests still apply. Each branch has positive mass at the fixed parameter one tenth.",
+    "correspondence": {
+      "conclusion": "The equality of the maximum winning probability to 22/25 asserts a bound for every pair and its attainment by some pair.",
+      "correspondence": "The frozen table and parity threshold preserve the source equations, the finite filters implement the two uniform branches, and Finset.sup′ implements the finite classical maximum.",
+      "definitions": "Table 3 and Definition 4.1 supply the equations, Boolean answers, parity and agreement predicate, and weighted question law. Section 2 defines classical strategies and value.",
+      "hypotheses": "The parameter is fixed at one tenth inside the interval in Definition 4.1, and the strategy domain contains all independently chosen deterministic local functions.",
+      "reviewer": "site-review-4kfmNmJA_V5Sf-an3SlLEtYpgg-JFvPlBx0cIQJbKOU",
+      "scope": "The target is the one-tenth exact-value instance in the first open-question paragraph of Section 5. The author gives a conditional candidate after Theorem 4.2 at one seventh.",
+      "source_statement": "Section 5, p. 20 of arXiv:2603.20748v2 specifies 22/25 as the candidate exact classical value of the one-tenth synchronous doily game."
+    },
+    "dependencies": "The frozen target uses Mathlib and the definitions in Target.lean. The separate proof candidate imports the fixed TrureTuring module and applies its named result.",
+    "domains": "Each of the two question sets is indexed by Fin 15. Each answer is a function from Fin 3 to Bool, and the mixed probability and value are real.",
+    "nonvacuity": "The 90 ordered intersecting pairs and 15 diagonal pairs give nonzero denominators. The product of the local deterministic strategy spaces is finite and nonempty.",
+    "preparer": "site-publication-bb6209aa9305ced2b781fdbd61a09d061f22fd7e",
+    "reviewer": "site-review-4kfmNmJA_V5Sf-an3SlLEtYpgg-JFvPlBx0cIQJbKOU",
+    "source_sha256": "f1f284a5094d6bda628b62241a6b7bd28fc42648faeb0d3e0b6f9df93703f224",
+    "target_digest": "5b60b6f01863f662044a8bba86187818fb53d8f2b3675d30f79121b9c554c6f7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tony Lau"
+    ],
+    "locator": "arXiv:2603.20748v2, §5, printed and PDF p. 20, the first paragraph of open questions, from “However, it is possible that for p < 1/7” through the candidate value 22/25 for p = 1/10.",
+    "path": "README.md",
+    "prior_credit": "Tony Lau gives 22/25 in §5 as a candidate exact value at p = 1/10, conditional on an improvement of Lemma 4.3. The cited TrureTuring theorem proves the exact classical value unconditionally for the game of Definition 4.1.",
+    "revision": "bb6209aa9305ced2b781fdbd61a09d061f22fd7e",
+    "sha256": "f1f284a5094d6bda628b62241a6b7bd28fc42648faeb0d3e0b6f9df93703f224"
+  },
+  "source_digest": "f1f284a5094d6bda628b62241a6b7bd28fc42648faeb0d3e0b6f9df93703f224",
+  "sources": {
+    "README.md": {
+      "sha256": "f1f284a5094d6bda628b62241a6b7bd28fc42648faeb0d3e0b6f9df93703f224"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Real.Basic\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.InformationTheory.Hamming\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.Linarith\n\nopen Finset\n\n-- The variable triples of Table 3, in order from E0 to E14.\ndef LauDoily.vars : (Fin 15) → Fin 3 → Fin 15 := ![\n  ![0,3,6], ![1,3,7], ![2,3,8], ![0,4,9], ![1,4,10],\n  ![2,4,11], ![0,5,12], ![1,5,13], ![2,5,14], ![6,11,13],\n  ![10,12,8], ![14,7,9], ![6,10,14], ![11,12,7], ![13,8,9]]\n\ndef LauDoily.odd (e : (Fin 15)) : Bool := decide (12 ≤ e.val)\n\ndef LauDoily.sat (e : (Fin 15)) (a : (Fin 3 → Bool)) : Prop := (∑ i, (a i).toNat) % 2 = (LauDoily.odd e).toNat\n\nprivate instance LauDoily.decidableSat (e : (Fin 15)) (a : (Fin 3 → Bool)) : Decidable (LauDoily.sat e a) := inferInstanceAs (Decidable (_ = _))\n\ndef LauDoily.meet (e f : (Fin 15)) : Prop := e ≠ f ∧\n  ((univ.image (LauDoily.vars e)) ∩ (univ.image (LauDoily.vars f))).card = 1\n\nprivate instance LauDoily.decidableMeet (e f : (Fin 15)) : Decidable (LauDoily.meet e f) := inferInstanceAs (Decidable (_ ∧ _))\n\ndef LauDoily.R (e f : (Fin 15)) (a b : (Fin 3 → Bool)) : Prop :=\n  LauDoily.sat e a ∧ LauDoily.sat f b ∧ ∀ i j, LauDoily.vars e i = LauDoily.vars f j → a i = b j\n\nprivate instance LauDoily.decidableR (e f : (Fin 15)) (a b : (Fin 3 → Bool)) : Decidable (LauDoily.R e f a b) :=\n  inferInstanceAs (Decidable (_ ∧ _ ∧ _))\n\nprivate def LauDoily.intersecting : Finset ((Fin 15) × (Fin 15)) := univ.filter fun q => LauDoily.meet q.1 q.2\n\n-- The two terms average wins over ordered intersecting pairs and diagonal pairs.\nnoncomputable def LauDoily.winProb (p : ℝ) (A B : (Fin 15 → Fin 3 → Bool)) : ℝ :=\n  (1-p) * (((LauDoily.intersecting.filter fun q => LauDoily.R q.1 q.2 (A q.1) (B q.2)).card : ℝ) /\n    LauDoily.intersecting.card) + p * (((univ.filter fun e => LauDoily.R e e (A e) (B e)).card : ℝ) / 15)\n\nnoncomputable def LauDoily.classicalValue (p : ℝ) : ℝ :=\n  letI := Fintype.ofFinite ((Fin 15 → Fin 3 → Bool) × (Fin 15 → Fin 3 → Bool))\n  (univ : Finset ((Fin 15 → Fin 3 → Bool) × (Fin 15 → Fin 3 → Bool))).sup' univ_nonempty (fun S => LauDoily.winProb p S.1 S.2)\n\ndef wishpool_target_prop : Prop := LauDoily.classicalValue (1/10) = 22/25\n",
+    "state": "preparing",
+    "target_digest": "5b60b6f01863f662044a8bba86187818fb53d8f2b3675d30f79121b9c554c6f7"
+  },
+  "target_id": "proposition"
+}
